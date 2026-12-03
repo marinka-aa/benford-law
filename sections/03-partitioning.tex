@@ -1,0 +1,40 @@
+\section{Arnold's partitioning of the world}\label{sec:arnold}
+
+Arnold first considered the population of a country growing at a constant proportional rate \citep{arnold1998,arnold2000,arnold2014}. If its size at equally spaced times is $P_0 a^n$ with $\log_{10}a$ irrational, the time frequencies of its first digits converge to \eqref{eq:benford}. To explain a table of populations measured in one year, Arnold suggested treating different countries as if they were observed at different stages of a common growth trajectory \citep{gasnikovmarkov,gasnikovbenford}. The distribution of those stages matters. Countries with identical $P_0$ and $a$ would each have Benford time frequencies, yet all would have the same first digit in any given year. Hill's theorem describes a different mechanism in which samples from randomly selected distributions are pooled under a neutrality condition \citep{hill1995stat}. Applying that theorem would require a sampling design that the World Bank cross-section does not provide.
+
+\subsection{Division and merger along one trajectory}
+
+For areas, Arnold proposed a simplified model in which the area $A_n$ of a tracked territory is either halved or doubled, with equal probabilities, through division or merger with an equal-sized territory \citep{arnold1998,arnold2000}. With independent choices the logarithmic increments are $\pm\alpha$, where $\alpha=\log_{10}2$. The single-step coefficient at integer $k$ is $\cos(2\pi k\alpha)$. Its modulus is strictly smaller than one for $k\ne0$, because $k\alpha$ cannot be an integer or a half-integer. Equation~\eqref{eq:products} now gives convergence of the phase distribution and hence of the digit probabilities. The calculation concerns the tracked area in this simplified model. A partition of a fixed land mass also has constraints from conservation of area, neighbouring territories and the dependence between their sizes.
+
+\subsection{Sequential splitting of one land mass}\label{sec:sequential}
+
+Gasnikov uses a related experiment based on repeated random cuts \citep[approximately 45--50 min. and slide 64]{gasnikovbenford}. We specify the rule as follows. Start with one fragment of area $A_0>0$. When there are $m$ fragments, choose one uniformly from those present. Independently choose $U$ uniformly on $(0,1)$ and replace the chosen area $a$ by $Ua$ and $(1-U)a$. Each step conserves the total area and increases the fragment count by one. We use fresh random choices at each step. Becker et al. study related rules that split every fragment in each round or continue splitting only one of the two children \citep{becker2018}. Durmi\'{c} and Miller discuss cutting one piece at a time in a higher-dimensional setting \citep[Section 1, after Lemma 1.10]{durmicmiller2023}. Our proof uses the equal chance of choosing each current fragment, regardless of its size or when it was formed.
+
+Along a branch of the splitting tree, the area is $A_0$ times the product of the fractions inherited at its successive cuts. Its logarithm is therefore a sum. Different fragments can share part of that sum and come from branches of different lengths. We track the distribution of phases across the entire collection using its Fourier coefficients.
+
+\begin{proposition}\label{prop:split}
+For this sequential splitting rule, the fraction of the $m$ current fragments whose first digit equals $d$ converges in probability to $p_d$ as $m\to\infty$. Its expectation converges to the same limit.
+\end{proposition}
+
+\begin{proof}
+Fix an integer $k\ne0$ and put $t=2\pi k/\ln 10$. Write $S_m=\sum_{j=1}^m A_j^{it}$ for the sum over the current areas, so $S_m/m$ is the $k$th Fourier coefficient of their empirical phase distribution. If area $a$ is selected, the change in $S_m$ is $a^{it}B$, where $B=U^{it}+(1-U)^{it}-1$. Integration gives
+\[
+ c_k=\E B=\frac{2}{1+it}-1,
+ \qquad \operatorname{Re} c_k=-\frac{2t^2}{1+t^2}<0.
+\]
+Given the current areas, the conditional mean change is $c_kS_m/m$. Consequently the mean coefficient satisfies the finite-step recurrence
+\begin{equation}\label{eq:mean-recursion}
+ \E\!\left[\frac{S_{m+1}}{m+1}\right]
+ =\frac{m+c_k}{m+1}\,\E\!\left[\frac{S_m}{m}\right],
+ \qquad S_1=A_0^{it}.
+\end{equation}
+For control of fluctuations, use $|a^{it}|=1$ and $|B|\le3$. With $\mathcal F_m$ denoting the history up to $m$ fragments,
+\begin{align*}
+ \E[|S_{m+1}|^2\mid\mathcal F_m]
+ &= |S_m|^2+\frac{2\operatorname{Re}c_k}{m}|S_m|^2+\E|B|^2\\
+ &\le |S_m|^2+9.
+\end{align*}
+Iteration gives $\E|S_m/m|^2\le (1+9(m-1))/m^2$, which tends to zero. Thus the integrals of trigonometric polynomials against the empirical phase measure converge in probability to their integrals against $\lambda$. Uniform approximation gives this convergence for continuous functions. For each digit interval $I_d$, continuous functions can bound its indicator from above and below with integrals arbitrarily close to $|I_d|$, since the endpoints have zero $\lambda$-measure. This gives convergence in probability of the digit fractions. Those fractions are bounded by one, so convergence of their expectations follows.
+\end{proof}
+
+The proposition uses the fixed rule for choosing and splitting a fragment. It accounts for the dependence of the fragment sizes, which share ancestors and sum to a constant. It gives an asymptotic statement as the number of fragments grows. To see the variation at the scale of Gasnikov's example, the experiment below stops at 195 fragments.

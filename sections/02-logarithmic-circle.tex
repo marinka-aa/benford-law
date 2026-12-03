@@ -1,0 +1,35 @@
+\section{Leading digits on the logarithmic circle}\label{sec:circle}
+
+Write a positive number as $x=10^j s$, where $j$ is an integer and $1\le s<10$. Its first significant digit $D(x)$ is $d$ precisely when $d\le s<d+1$. With $\phase{x}$ denoting the fractional part of the decimal logarithm, this becomes
+\begin{equation}\label{eq:digit-arc}
+ D(x)=d \quad\Longleftrightarrow\quad
+ \phase{x}\in I_d=[\log_{10}d,\log_{10}(d+1)).
+\end{equation}
+For instance, $2^5=32$ gives $\phase{32}=\log_{10}3.2$, which lies between $\log_{10}3$ and $\log_{10}4$. When the logarithmic phase is uniform, the probability of digit $d$ equals the length of its interval,
+\begin{equation}\label{eq:benford}
+ p_d=|I_d|=\log_{10}\!\left(1+\frac{1}{d}\right),\qquad d=1,\ldots,9.
+\end{equation}
+Uniform phase determines the frequencies of longer leading blocks as well. For a block represented by an $r$-digit integer $m$, the interval is $[\log_{10}(m/10^{r-1}),\log_{10}((m+1)/10^{r-1}))$. These nested partitions have mesh tending to zero and generate the Borel sets on $[0,1)$. A probability law that assigns each block interval its length must therefore be uniform. The first-digit probabilities alone specify only the masses of the nine intervals in \eqref{eq:digit-arc} \citep{diaconis1977,bergerhill2011}.
+
+We identify 0 and 1 and view the phase as a point of the circle $\T=\mathbb R/\mathbb Z$. Multiplying $x$ by $c>0$ adds $\log_{10}c$ to the phase modulo one. The uniform probability measure on $\T$, denoted by $\lambda$, is invariant under all such translations. This proves scale invariance of the Benford distribution of significant digits \citep{pinkham1961,bergerhill2011}. Finite samples can have points unevenly distributed around the digit boundaries, so their frequencies can change under unit conversion. Berger, Hill and Morrison study distortion of the full significand distribution under rescaling \citep{bergerhillmorrison2008}. Our comparison uses the nine digit counts and tracks changes to each observation.
+
+\subsection{Powers and factorials}
+
+For $x_n=x_0a^n$ with $x_0,a>0$, the phase rotates by $\alpha=\log_{10}a$ at each step. If $\alpha$ is irrational, Weyl's criterion gives uniform distribution along the orbit. Indeed, for each integer $k\ne 0$, the average of $e^{2\pi i k n\alpha}$ tends to zero. Its sum is a geometric series with ratio $e^{2\pi i k\alpha}\ne 1$, so its modulus is bounded independently of the number of terms. The initial phase only contributes a constant factor of modulus one. For $a=2$, a rational value $\log_{10}2=p/q$ would give $2^q=10^p$, impossible by prime factorisation. For $a=\sqrt{10}$ and $x_0=1$, the phase alternates between two points and the digits alternate between 3 and 1.
+
+The same orbit limit can be understood as an ergodic average. A probability measure invariant under an irrational rotation has every nonzero Fourier coefficient equal to zero, since invariance multiplies that coefficient by $e^{2\pi i k\alpha}$. Hence $\lambda$ is the unique invariant probability measure. Any weak limit of the averages of point masses along an orbit is invariant, since rotating the average changes only its first and last terms. The limiting occupation frequency of any digit interval is therefore its length, for every starting phase \citep{bergerhill2011,gasnikovbenford}. For $n!$, the phase increment at step $n$ is $\log_{10}n$. Diaconis proves equidistribution for this case using Stirling's formula and an estimate of exponential sums \citep[Theorem 3]{diaconis1977}.
+
+\subsection{Random proportional growth}\label{sec:products}
+
+Let $X_n=X_0\prod_{j=1}^n Z_j$, with fixed $X_0>0$ and independent, identically distributed positive factors $Z_j$. Put $Y_j=\log_{10}Z_j$. The $k$th Fourier coefficient of the phase law is
+\begin{equation}\label{eq:products}
+ \E e^{2\pi i k\log_{10}X_n}
+ = e^{2\pi i k\log_{10}X_0}\left(\E e^{2\pi i kY_1}\right)^n.
+\end{equation}
+If $|\E e^{2\pi i kY_1}|<1$ for every nonzero integer $k$, these coefficients vanish in the limit. Trigonometric polynomials approximate continuous functions on $\T$, so the phase laws converge weakly to $\lambda$ and the digit probabilities converge to \eqref{eq:benford}. The condition is essential for this argument. For instance, factors that are all integer powers of ten leave the phase unchanged \citep{millernigrini2008}.
+
+For the discrete random-interest model $Z_j=e^{\xi_j}$ with independent $\xi_j\sim N(0,\sigma^2)$ and $\sigma>0$, the log variance at step $n$ is $n\sigma^2/(\ln 10)^2$. In geometric Brownian motion, $X_t=X_0\exp((\mu-\sigma^2/2)t+\sigma W_t)$ with $\sigma>0$ and with $W_t$ standard Brownian motion, the corresponding variance is $v_t=t\sigma^2/(\ln 10)^2$. A normal log variable with variance $v$ has circular Fourier coefficients of modulus $e^{-2\pi^2 k^2v}$. The normal law spreads on the real line, while its fractional part converges in distribution to uniform measure on the circle \citep{gasnikovmarkov,gasnikovbenford,schurger2008}. This statement concerns the distribution at a given time as that time increases.
+
+\subsection{Morrison's multiplication game}
+
+In the continuous game, two players independently choose numbers from $[1,10)$. The casino wins if their product starts with 1, 2, or 3. If the casino draws a number whose phase is uniform, the phase of the product is uniform for every fixed choice by the other player. The casino then wins with probability $\lambda([0,\log_{10}4))=\log_{10}4$. The other player can guarantee the complementary probability using the same strategy. Thus this is a minimax strategy for each player, with density $1/(x\ln 10)$ on $[1,10)$ \citep{morrison2010}. The game gives a direct use of the same translation invariance that underlies unit conversion.

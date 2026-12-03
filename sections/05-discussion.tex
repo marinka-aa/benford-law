@@ -1,0 +1,20 @@
+\section{Discussion}\label{sec:discussion}
+
+The World Bank comparison describes a fixed table of economies and territories in 2023. Reported land area excludes inland bodies of water, and changes in reported values can reflect revisions to the data \citep{wbland}. Our distances compare the two chosen units and the variables in this table. A formal goodness-of-fit test such as those discussed by Lesperance et al. requires a sampling model for the counts \citep{lesperance2016}. Here we report descriptive distances and use the simulated percentiles to describe variability across model runs.
+
+\subsection{Related applications}
+Mo\v{c}nik found that agreement with Benford's law varies across regions and numerical features of OpenStreetMap \citep{mocnik2021}. Kopczewska and Kopczewski examined digit frequencies for distances between cities, including distances that combine location and population \citep{michalski2022}. These studies use spatial features and pairs of cities, respectively, whereas our comparison uses one land-area observation per economy and changes only the units.
+
+Aggregation can change the quantity being studied. For precipitation in the United Kingdom and Ireland, Gollop et al. found closer agreement with Benford's law for daily totals than for monthly totals \citep{gollop2026}. The USGS example gives a further case in which the definition of the variable and a reporting threshold matter for digit frequencies. Interpreting a discrepancy as a data-quality signal requires knowing how the values were measured and selected \citep{goodman2016}.
+
+\section{Conclusion}
+Proposition~\ref{prop:split} gives convergence to Benford's digit probabilities for the specified rule of choosing and splitting one fragment at a time. At 195 fragments, the frequencies averaged over 2,000 runs had a distance of $0.0018$ from Benford. Individual runs had a median distance of $0.0743$ and a mean close to the expected distance for 195 independent Benford digits.
+
+Converting the same 215 land areas to square miles changed every first digit. The frequency distributions in square kilometres and square miles had distances from Benford of $0.0465$ and $0.0531$. This comparison measures sensitivity to a specific conversion. Evaluating fragmentation as a model of territorial change would require observations of how areas changed over time.
+
+\section*{Data and code availability}
+% Replace the URL and update the availability statement when the repository is published.
+The data snapshots, economy selection records, digit counts and analysis code will be made available at \url{https://github.com/marinka-aa/benford-law}.
+
+\section*{Acknowledgments}
+We thank Alexander Gasnikov for proposing the topic, discussing the mathematical mechanisms and suggesting the analysis of Arnold's example.

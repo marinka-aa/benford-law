@@ -1,0 +1,135 @@
+\section{Numerical experiments}\label{sec:experiments}
+
+For two distributions $q$ and $r$ on the first digits, we use the total variation distance
+\begin{equation}\label{eq:tv}
+ \TV(q,r)=\frac12\sum_{d=1}^9|q_d-r_d|.
+\end{equation}
+It ranges from zero to one and measures the difference across all nine digits. We use $p=(p_1,\ldots,p_9)$ from \eqref{eq:benford} as the reference. The first $10{,}000$ powers of two have distance $0.00024$ from $p$, and the first $2{,}000$ factorials have distance $0.01877$. Both counts use exact integers. These distances concern the initial segments specified here. Cai et al. study the finite-sample accuracy of Benford's predictions for powers and other arithmetic sequences \citep{cai2020}.
+
+\subsection{Variation across random partitions}
+
+Starting from $148.9$ million square kilometres as in the lecture demonstration \citep{gasnikovbenford}, we applied the rule of Section~\ref{sec:sequential} for 194 cuts. We ran 2,000 independent simulations with seed $20261129$, recording the nine digit frequencies among the 195 final fragments of each run. We computed the distance of each frequency vector from $p$ and the distance of the mean vector from $p$.
+
+We first averaged the frequency of each digit across the 2,000 runs. This vector has distance $0.0018$ from $p$. Computing the distance separately for each run gives a mean of $0.0756$ and a median of $0.0743$, with the central 95\% between $0.0391$ and $0.1229$. The average frequency of digit 1 was $30.02\%$, with the central 95\% of individual run frequencies between $23.6\%$ and $36.9\%$. Figure~\ref{fig:split} shows this variation for every digit. The intervals describe the distribution across simulated partitions at 195 fragments.
+
+For comparison, 195 independent draws from $p$ give an expected distance of $0.07565$. We compute this expectation by summing $\E|C_d/195-p_d|/2$ over the nine digits, using $C_d\sim\mathrm{Binomial}(195,p_d)$ for each count. The similarity to the simulated mean shows that a distance of this size can arise from finite sample size alone, even with independent draws from the exact law.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=.88\linewidth,height=5.4cm,
+  xlabel={First significant digit},ylabel={Relative frequency},
+  xmin=.65,xmax=9.35,ymin=0,ymax=.39,xtick={1,...,9},
+  ytick={0,.1,.2,.3},ymajorgrids,grid style={gray!20},
+  legend style={at={(.97,.96)},anchor=north east,draw=none,font=\small}]
+  \addplot[black,thick,dashed] table[col sep=comma,x=digit,y=benford]
+    {../analysis/results/worldbank_split_2026/split_digit_variability.csv};
+  \addlegendentry{Benford probability}
+  \addplot+[only marks,mark=*,mark size=1.6pt,teal!75!black,
+    error bars/.cd,y dir=both,y explicit]
+    table[col sep=comma,x=digit,y=mean_frequency,
+          y error minus=q025_error_minus,y error plus=q975_error_plus]
+    {../analysis/results/worldbank_split_2026/split_digit_variability.csv};
+  \addlegendentry{Simulation mean and 95\% range}
+\end{axis}
+\end{tikzpicture}
+\caption{Digit frequencies in 2,000 simulations of 194 sequential cuts. Points show means. Bars mark the 2.5th and 97.5th percentiles across runs for each digit.}
+\label{fig:split}
+\end{figure}
+
+\subsection{Land area and population in 2023}
+
+We used the World Bank's land area (\texttt{AG.LND.TOTL.K2}) and total population (\texttt{SP.POP.TOTL}) snapshots for 2023, both with an API update date of 8 October 2026 \citep{wbland,wbpop}. We matched the indicator rows to the World Bank economy registry, excluded entries classified as aggregates and kept economies with positive values for both indicators \citep{wbregistry}. This left 215 economies, including territories. The Channel Islands and Kosovo have population observations but no land-area values in these snapshots, so they were excluded from the matched comparison.
+
+For each land area $a$ in square kilometres, we extracted the first digit of $a$ and of $a/(1.609344)^2$, its value in international square miles \citep{nist2026}. We used the exact conversion ratio without rounding the converted areas before extracting their digits. We also multiplied the numerical values in each unit by ten as a control. This changes only the decimal exponent, so it should preserve every first digit.
+
+\begin{table}[tbp]
+\centering
+\caption{Leading-digit counts for 215 World Bank economies in 2023. The Benford column gives the reference probabilities in percent, and the last row gives the total variation from those probabilities.}
+\label{tab:observed}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Digit & Benford (\%) & Land area ($\km$) & Land area ($\mi$) & Population \\
+\midrule
+1 & 30.10 & 58 & 67 & 66 \\
+2 & 17.61 & 43 & 39 & 36 \\
+3 & 12.49 & 25 & 31 & 30 \\
+4 &  9.69 & 21 & 22 & 16 \\
+5 &  7.92 & 17 &  8 & 25 \\
+6 &  6.69 & 13 & 12 & 16 \\
+7 &  5.80 & 14 & 14 &  8 \\
+8 &  5.12 & 12 & 12 & 10 \\
+9 &  4.58 & 12 & 10 &  8 \\
+\midrule
+$\TV$ from Benford & & 0.0465 & 0.0531 & 0.0651 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first digit changed for all 215 economies when areas were converted to square miles. The phase shifts by $-\log_{10}(1.609344^2)$, so each point moves a distance of about $0.413$ along the shorter arc. The longest digit interval has length $\log_{10}2\approx0.301$. Two points of the same digit interval cannot be that far apart, so the exact conversion changes the first digit of any positive area. Multiplication by ten preserved every digit in both units.
+
+Table~\ref{tab:observed} and Figure~\ref{fig:area-frequencies} show the effect on the totals. The two frequency distributions have distance $0.0744$ from each other. Their distances from Benford are $0.0465$ and $0.0531$. Digit 1 rises from 58 to 67 observations, while digit 5 falls from 17 to 8. The population distribution on the same roster has distance $0.0651$ from Benford.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=.86\linewidth,height=5.9cm,
+  xlabel={First significant digit},ylabel={Relative frequency},
+  xmin=.55,xmax=9.45,ymin=0,ymax=.37,xtick={1,...,9},
+  ytick={0,.1,.2,.3},ymajorgrids,grid style={gray!20},
+  legend style={at={(.98,.97)},anchor=north east,draw=none,font=\small}]
+  \addplot[ybar,ybar legend,bar width=6pt,bar shift=-3.5pt,fill=teal!65,draw=teal!75!black]
+    table[col sep=comma,x=digit,y=area_km2]
+    {../analysis/results/worldbank_split_2026/digit_frequencies.csv};
+  \addlegendentry{Square kilometres}
+  \addplot[ybar,ybar legend,bar width=6pt,bar shift=3.5pt,fill=orange!45,draw=orange!75!black]
+    table[col sep=comma,x=digit,y=area_sq_mi]
+    {../analysis/results/worldbank_split_2026/digit_frequencies.csv};
+  \addlegendentry{Square miles}
+  \addplot[black,thick,densely dashed,mark=*,mark size=1.3pt]
+    table[col sep=comma,x=digit,y=benford]
+    {../analysis/results/worldbank_split_2026/digit_frequencies.csv};
+  \addlegendentry{Benford probability}
+\end{axis}
+\end{tikzpicture}
+\caption{First-digit frequencies for the same 215 land areas in square kilometres and square miles, with Benford probabilities as a reference.}
+\label{fig:area-frequencies}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=7.4cm,height=7.4cm,scale only axis,
+  xlabel={First digit in square kilometres},ylabel={First digit in square miles},
+  xmin=.5,xmax=9.5,ymin=.5,ymax=9.5,xtick={1,...,9},ytick={1,...,9},
+  enlargelimits=false,axis on top,
+  colormap={transitions}{color(0cm)=(white);color(1cm)=(teal!55)},
+  point meta min=0,point meta max=25]
+  \addplot[
+    matrix plot*,mesh/cols=9,point meta=explicit,
+    draw=gray!35]
+    table[x=digit_km2,y=digit_sq_mi,meta=count,col sep=comma]
+    {../analysis/results/worldbank_split_2026/area_digit_transitions.csv};
+  \addplot[only marks,mark=none,point meta=explicit,
+    unbounded coords=discard,filter discard warning=false,
+    nodes near coords={\pgfmathprintnumber[fixed,precision=0]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\footnotesize,text=black,anchor=center}]
+    table[x expr={\thisrow{count}>0 ? \thisrow{digit_km2} : nan},
+          y=digit_sq_mi,meta=count,col sep=comma]
+    {../analysis/results/worldbank_split_2026/area_digit_transitions.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Leading-digit transitions for the 215 land areas. Columns give the original digit in square kilometres and rows give the new digit in square miles. Blank cells represent zero observations. The blank diagonal shows that all 215 digits changed.}
+\label{fig:unit-transitions}
+\end{figure}
+
+Figure~\ref{fig:unit-transitions} tracks the same areas through the conversion. Both sets of measurements contain 14 leading sevens. The 14 original sevens all move to other digits, and 14 areas with other initial digits take their place.
+
+\FloatBarrier
+
+\subsection{A contrast from earthquake magnitudes}
+
+As a comparison with another measurement process, we used twelve saved monthly USGS catalogue queries for 2023 with minimum reported magnitude 2.5 \citep{usgsapi}. We kept records classified by the catalogue as earthquakes and counted each event ID once. Among these $27{,}039$ records, $53.4\%$ of the reported magnitudes start with 4 and none starts with 1. The total variation from Benford is $0.5362$. We take the first digit of the catalogue's preferred magnitude, a logarithmic quantity reported on several magnitude scales. In these snapshots it ranges from 2.5 to 7.8, which rules out digits 1, 8 and 9. This measurement and selection procedure produces a histogram very different from the land-area and population histograms.
