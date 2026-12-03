@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black,pdftitle={A Mechanism-Sensitive Study of Benford's Law}}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\fract}[1]{\left\{#1\right\}}
+\title{A Mechanism-Sensitive Study of Benford's Law:\\Equidistribution, Multiplicative Dynamics, and Open Data}
+\author{Marina Aleksandrova and Liliia Davletova}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Benford's law assigns probability $\log_{10}(1+1/d)$ to leading decimal digit $d$. Its appearance in arithmetic sequences, stochastic growth models, and heterogeneous empirical tables is often presented as one mystery with one explanation. It is not. This article develops a common mathematical language---uniform distribution of logarithms modulo one---and distinguishes several mechanisms that produce it. Irrational rotations explain powers such as $2^n$; non-autonomous equidistribution explains $n!$; decay of wrapped Fourier modes explains geometric Brownian motion; invariance principles and random mixtures explain other classes of data. Kent Morrison's multiplication game provides a game-theoretic interpretation in which the Benford distribution is Haar measure and a minimax strategy. We then report a reproducible descriptive audit of exact sequences and 2023 observations from the World Bank, Our World in Data, and the USGS Earthquake Catalog. Our contribution is a mechanism-sensitive synthesis with explicit assumptions and a frozen, cluster-bootstrap data audit; we do not claim a new general theorem. Nonconformity is a diagnostic discrepancy, not proof of manipulation, while conformity is not proof of authenticity.
+\end{abstract}
+\noindent\textbf{Keywords:} Benford's law; uniform distribution modulo one; ergodic theory; geometric Brownian motion; data integrity; reproducibility.\\
+\textbf{MSC 2020:} 11K06, 37A05, 60J65, 62P99.
+
+\section{Introduction}
+For a positive quantity drawn from many familiar data sets, the first significant decimal digit is not uniformly distributed. The digit 1 frequently appears about $30.1\%$ of the time, whereas 9 appears about $4.6\%$ of the time. Newcomb first recorded the phenomenon in 1881, and Benford documented it across more than 20,000 observations in 1938 \citep{newcomb1881,benford1938}. In base ten the law is
+\begin{equation}\label{eq:benford}
+ \Prob(D_1=d)=\log_{10}\!\left(1+\frac1d\right),\qquad d=1,\ldots,9.
+\end{equation}
+Hill's account is an accessible historical entry point \citep{hill1998}; modern foundations are developed by Berger and Hill \citep{bergerhill2011,bergerhill2015,bergerhill2021primer}.
+
+The phrase ``Benford's law explains natural data'' reverses the logical order. Equation~\eqref{eq:benford} is a distributional conclusion. One must identify a mechanism that makes logarithmic significands approximately uniform. Different mechanisms apply to different objects, and many data sets do not satisfy their hypotheses. Human heights, fixed-price catalogues, identification numbers, variables subject to tight bounds, and heavily rounded observations are elementary counterexamples.
+
+The nearest broad mathematical syntheses are Diaconis \citep{diaconis1977} and Berger and Hill \citep{bergerhill2011,bergerhill2015,bergerhill2021primer}. Our aim is narrower and complementary: we put the mechanisms side by side, state the assumptions that distinguish them, and connect them to a frozen audit of open observations. This is a synthesis and empirical-audit paper, not a claim of a new characterization theorem. Benford tests are widely overinterpreted in election forensics, public-health surveillance, and fraud detection \citep{deckert2011,goodman2016,vlasan2024}; the article therefore treats a digit discrepancy as descriptive evidence requiring a domain-specific null model.
+
+\section{The logarithmic circle}
+Every $x>0$ has a unique representation $x=10^kS(x)$ with $k\in\mathbb Z$ and $1\leq S(x)<10$. Since $\log_{10}x=k+\log_{10}S(x)$, the significand depends only on $\fract{\log_{10}x}\in\T=\R/\mathbb Z$. The event $D_1(x)=d$ is exactly
+\begin{equation}\label{eq:arc}
+ \fract{\log_{10}x}\in I_d=[\log_{10}d,\log_{10}(d+1)).
+\end{equation}
+The length of $I_d$ is the right-hand side of \eqref{eq:benford}.
+
+\begin{theorem}[uniform-distribution criterion]\label{thm:ud}
+A sequence $(x_n)$ of nonzero real numbers has the full significant-digit
+distribution of Benford in base ten if and only if
+$(\log_{10}|x_n|)$ is uniformly distributed modulo one.  Uniform distribution
+is sufficient, but not necessary, for agreement of the first-digit marginal
+alone.
+\end{theorem}
+\begin{proof}
+Uniform distribution means that for every interval $I\subset[0,1)$,
+\[
+ \lim_{N\to\infty}\frac1N\#\{n\leq N:\fract{\log_{10}|x_n|}\in I\}=|I|.
+\]
+For a block of $r$ significant digits represented by an integer
+$m\in\{10^{r-1},\ldots,10^r-1\}$, apply this to the interval
+\[
+ \left[\log_{10}\!\left(\frac{m}{10^{r-1}}\right),
+        \log_{10}\!\left(\frac{m+1}{10^{r-1}}\right)\right).
+\]
+These intervals, over all $r$ and $m$, generate the relevant intervals in
+$[0,1)$ and have arbitrarily fine mesh; hence they determine the uniform
+distribution. See Diaconis \citep{diaconis1977}.
+\end{proof}
+The random-variable version is identical for the full significant-digit law:
+$X$ is Benford exactly when $\fract{\log_{10}|X|}$ is uniform. The first-digit
+formula is only the most visible marginal of a statement about all significant
+digits; matching its nine probabilities alone does not determine the later
+digits.
+
+\begin{table}[t]
+\centering\small
+\caption{Mechanisms discussed in this article.}
+\label{tab:mechanisms}
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}X X X@{}}
+\toprule
+Mechanism & Assumption & Prediction & Main failure mode \\
+\midrule
+Irrational rotation & $\log_b a\notin\mathbb Q$ & $a^n$ is Benford in base $b$ & Rational logarithm; periodic orbit \\
+Factorial growth & A separate equidistribution theorem & $n!$ is asymptotically Benford & Finite samples and no fixed rotation \\
+Random products & Independent log-factors with nontrivial Fourier decay & Log-mantissas approach Haar measure & Dependence or lattice support \\
+Geometric Brownian motion & $X_0>0$ and $\sigma>0$ & Wrapped normal tends to Haar measure & Additive noise or zero/threshold censoring \\
+Scale invariance & Invariance of the significand law under every $c>0$ & Benford measure on $[1,10)$ & Invariance is not a probability law on all $\mathbb R_+$ \\
+Mixtures & Conditions of Hill's random-mixture theorem & Pooled significands may be Benford & Arbitrary finite mixtures need not be \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Deterministic mechanisms}\label{sec:deterministic}
+\subsection{Powers and unique ergodicity}
+For $x_n=2^n$, $\fract{\log_{10}x_n}=\fract{n\alpha}$, where $\alpha=\log_{10}2$. The number $\alpha$ is irrational: otherwise $\alpha=p/q$ would imply $2^q=10^p$, contradicting unique factorisation. Thus the sequence is an orbit of the irrational rotation $R_\alpha:x\mapsto x+\alpha$ on $\T$.
+
+\begin{proposition}\label{prop:powers}
+If $\log_{10}a$ is irrational, then $(a^n)$ is Benford. More generally, $(a^n)$ is Benford in base $b$ precisely when $\log_b a$ is irrational.
+\end{proposition}
+\begin{proof}
+An irrational rotation is uniquely ergodic, with normalised Haar measure as its unique invariant probability measure. Hence every orbit is uniformly distributed. Theorem~\ref{thm:ud} gives the result.
+\end{proof}
+The word \emph{uniquely} matters: ergodicity supplies convergence for almost every initial point, while unique ergodicity supplies it for every point. In contrast, $(10^n)$ always starts with 1. Linear recurrences often inherit the rotation mechanism from a dominant eigenvalue; Fibonacci numbers are the standard example. More general dynamical systems are treated in \citep{bergerbunimovichhill2005}; recent work stresses that neither nonlinearity nor chaos alone guarantees Benford behaviour \citep{bergerhill2025survey,trisovic2025}.
+
+\subsection{Factorials as non-autonomous dynamics}
+For $x_n=n!$,
+\begin{equation}\label{eq:factorial}
+ \log_{10}(n!)=\sum_{k=1}^{n}\log_{10}k.
+\end{equation}
+This is not an orbit of one fixed rotation: the step at time $n$ is $\log_{10}(n+1)$. It is better viewed as a non-autonomous cocycle. Diaconis proved equidistribution using Weyl's criterion and asymptotic analysis \citep{diaconis1977}. Stirling's formula gives
+\[
+ \log_{10}(n!)=\frac{n\ln n-n+\tfrac12\ln(2\pi n)}{\ln 10}+o(1),
+\]
+after which exponential-sum estimates give the required cancellation. Later work studies finite blocks of factorials and related sequences \citep{cai2020,cailocal2019}. Calling \eqref{eq:factorial} simply ``ergodic'' obscures its time-dependent character.
+
+\section{Stochastic and statistical mechanisms}
+\subsection{Geometric Brownian motion}
+Let $X_0>0$, let $(W_t)_{t\geq 0}$ be standard Brownian motion, and let
+$\mu\in\mathbb R$ and $\sigma>0$. Define
+\begin{equation}\label{eq:gbm}
+ X_t=X_0\exp\!\left((\mu-\tfrac12\sigma^2)t+\sigma W_t\right),\qquad \sigma>0.
+\end{equation}
+Then $Y_t=\log_{10}X_t$ is normal (conditionally on $X_0$) with variance
+$v_t=\sigma^2t/(\ln 10)^2\to\infty$. Its law modulo one is a wrapped
+normal. For every $k\neq0$,
+\begin{equation}\label{eq:fourier}
+ \left|\E e^{2\pi i kY_t}\right|=e^{-2\pi^2k^2v_t}\longrightarrow0.
+\end{equation}
+Therefore the wrapped law converges weakly to Haar measure on $\T$, and the leading digit converges to \eqref{eq:benford}. This formalises the compound-interest intuition: repeated proportional shocks spread the log scale until its phase is nearly uniform. Sch\"urger proves more general results for Black--Scholes-type processes and exponential local martingales \citep{schurger2008}. Ordinary additive Brownian motion does not admit the same conclusion; multiplicative structure is essential.
+
+\subsection{Products, invariance, and mixtures}
+\begin{proposition}[A product criterion]\label{prop:products}
+Let $Z_1,Z_2,\ldots$ be independent identically distributed positive random
+variables and put $Y_j=\log_{10}Z_j$. If
+\[
+ \left|\mathbb E\exp(2\pi i kY_1)\right|<1
+ \qquad\text{for every }k\in\mathbb Z\setminus\{0\},
+\]
+then, for $X_n=\prod_{j=1}^nZ_j$, the fractional parts
+$\fract{\log_{10}X_n}$ converge in distribution to the uniform measure on
+$\mathbb T$.
+\end{proposition}
+\begin{proof}
+For $k\ne0$, independence gives
+\[
+ \mathbb E\exp\left(2\pi i k\sum_{j=1}^nY_j\right)
+ =\left(\mathbb E e^{2\pi i kY_1}\right)^n\longrightarrow0.
+\]
+The $k=0$ coefficient is one. Fourier convergence on the compact circle
+therefore identifies the limiting law as Haar measure.
+\end{proof}
+This is a concrete version of the modulo-one central-limit mechanism
+\citep{millernigrini2008}. Positivity alone is not enough: the independence
+and Fourier condition are essential, and dependent or non-identically
+distributed products require separate hypotheses.
+
+Multiplication by $c>0$ translates $\log_{10}X$ modulo one by $\log_{10}c$.
+Haar measure is the unique probability measure on $\mathbb T$ invariant under
+all translations. Thus exact scale invariance of the significand law forces
+the Benford density on $[1,10)$, not a normalised probability law on all of
+$\mathbb R_+$ \citep{pinkham1961}. Base invariance is related but stronger and
+needs careful formulation \citep{hill1995base}. Hill's statistical theorem
+concerns another mechanism: under its stated random-mixture assumptions,
+pooled samples can converge to Benford's law \citep{hill1995stat}. This does
+not imply that every component or arbitrary finite mixture is Benford
+\citep{bergerhill2011strike}.
+
+\section{Morrison's multiplication game}
+The ``Benford casino'' is due to \emph{Kent} E. Morrison, not Kenneth Morrison \citep{morrison2010}. Two players independently select positive numbers, the choices are multiplied, and the first digit determines the winner. In the continuous version choices lie in $[1,10)$ and the product is rescaled into that interval. Under $u=\log_{10}x$, multiplication and decimal rescaling become addition modulo one.
+
+Haar measure is invariant under addition by every opponent's choice. Pulled back to $[1,10)$ it has density
+\begin{equation}\label{eq:benforddensity}
+ f(x)=\frac{1}{x\ln 10},\qquad 1\leq x<10.
+\end{equation}
+Morrison proves that this is a minimax mixed strategy. If the casino wins when the leading digit belongs to a measurable set $W$, the value is the Benford measure of $W$. For digits 1, 2, and 3 it is $\log_{10}4\approx0.60206$. Thus
+\[
+ \text{multiplication}\longleftrightarrow\text{addition mod 1}
+ \longleftrightarrow\text{Haar measure}\longleftrightarrow\text{Benford's law}.
+\]
+Tijms retells the game pedagogically \citep{tijms2018}; Morrison is the primary scholarly source.
+
+\section{Reproducible empirical experiments}
+\label{sec:empirical}
+
+We complemented the theoretical discussion with a frozen descriptive audit.
+The analysis script is \texttt{code/empirical\_benford.py}.  By default it
+uses only the snapshots in \texttt{data/raw/}; network access is enabled only
+with the explicit \texttt{--refresh} option.  Raw responses, cleaned tables,
+SHA-256 hashes, and the generated results are listed in
+\texttt{results/manifest.json}.  For a positive observation $x$ we retain its
+first significant digit and compare the empirical vector $\hat p$ with
+$p_d=\log_{10}(1+1/d)$.  We report
+\[
+ \mathrm{MAD}=\frac19\sum_{d=1}^9|\hat p_d-p_d|,
+ \qquad
+ \mathrm{TV}=\frac12\sum_{d=1}^9|\hat p_d-p_d|.
+\]
+
+\subsection{Model sequences}
+For $2^n$, $n=1,\ldots,10000$, the total-variation discrepancy is
+$0.000242$.  For $n!$, $n=1,\ldots,2000$, it is $0.018766$.
+These exact sequences are mathematical checks of the preceding theory, not
+random samples and therefore not assigned sampling confidence intervals.
+The factorial result is a numerical illustration, not a replacement for the
+equidistribution theorem cited in Section~\ref{sec:deterministic}.
+
+\subsection{Real observational datasets}
+We downloaded the 2023 values for 261 economies (population), 259 economies
+(land area), and 248 economies (current-dollar GDP) from the World Bank
+Indicators API.  We retained rows with a three-letter country code and
+excluded aggregate rows; the included and excluded manifests are saved in
+\texttt{data/processed/}.  The TV discrepancies were $0.056256$ for
+population, $0.056067$ for land area, and $0.083288$ for current-dollar GDP.
+These are descriptive comparisons, not evidence that countries are independent
+observations from one common growth process.  The API values are estimates,
+country definitions differ, and GDP is affected by exchange rates and revisions.
+
+We also used the independent Our World in Data population series for 2023
+($n=243$ after excluding aggregate codes) and a complete monthly-window
+USGS catalogue for 2023 with magnitude at least 2.5.  The USGS query is split
+by month and fails if any window reaches the API limit; this avoids silently
+interpreting a 20,000-row cap as a complete year.  The resulting catalogue has
+27,301 events.  Magnitude is a logarithmic measurement and depth is subject to
+a detection threshold, so these variables are deliberately treated as
+contrast cases rather than ordinary population-like measurements.
+
+Table~\ref{tab:empirical-results} reports point estimates and cluster-bootstrap
+95\% intervals.  Country rows are clustered by country code; earthquake rows
+are clustered by UTC calendar date.  The intervals quantify resampling
+uncertainty within the observed entities and do not make the stronger claim
+that the entities are a random sample of all possible countries or earthquakes.
+
+\begin{table}[t]
+\centering\small
+\caption{First-digit results from the reproducible script.}
+\label{tab:empirical-results}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Dataset & $n$ & MAD & TV (95\% interval) \\
+\midrule
+$2^n$, $n\le 10000$ & 10000 & 0.000054 & 0.000242 \\
+$n!$, $n\le 2000$ & 2000 & 0.004170 & 0.018766 \\
+World Bank population & 261 & 0.012501 & 0.056256 [0.044758,0.126291] \\
+World Bank land area & 259 & 0.012459 & 0.056067 [0.042213,0.131517] \\
+World Bank current-dollar GDP & 248 & 0.018508 & 0.083288 [0.065805,0.157348] \\
+OWID population & 243 & 0.016580 & 0.074612 [0.058145,0.150416] \\
+USGS earthquake magnitude & 27301 & 0.119302 & 0.536861 [0.531483,0.541609] \\
+USGS positive depth & 26995 & 0.042160 & 0.189719 [0.179404,0.199965] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The descriptive contrast is clear: country-level population, area, and GDP
+are closer to the Benford probabilities than the selected earthquake
+variables, but this does not identify a unique data-generating mechanism.
+Magnitude in particular is already logarithmic and thresholded.  We therefore
+do not interpret any row as a fraud or authenticity test.
+
+Figure~\ref{fig:empirical-comparison} separates the exact-sequence checks from
+the observational audit so that their different statistical interpretations
+are not conflated.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{results/first_digit_comparison.png}
+\caption{First-digit frequencies for exact sequences (left) and real
+observational datasets (right), compared with Benford probabilities. Labels
+include the year and, for USGS, the magnitude threshold.}
+\label{fig:empirical-comparison}
+\end{figure}
+
+\section{Related applications and limits}
+Recent applications are most valuable when they illuminate a data-generating mechanism or failure mode, rather than merely report a histogram. \Cref{tab:applications} gives representative examples.
+\begin{table}[t]
+\centering\small
+\caption{Selected applications and their principal interpretive limitation.}\label{tab:applications}
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}X X@{}}
+\toprule
+Domain & Contribution & Main caution \\
+\midrule
+Ecology & Digit divergence is related to disturbance and system stability \citep{davic2025}. & Detection limits and selected cases affect digits.\\
+Climate & Global precipitation products are compared across data types \citep{gollop2026}. & Results change with daily versus monthly resolution.\\
+Geography & City populations and distances \citep{michalski2022}, and OpenStreetMap \citep{mocnik2021}, are analysed. & Geographic selection and tagging are structural confounders.\\
+Seismology & Benford features support debris-flow detection \citep{zhou2024}. & Performance depends on the labelled event catalogue.\\
+Images & Spectral digit statistics distinguish authentic and manipulated photographs \citep{fernandes2023}. & Cameras, resizing, codecs, and leakage can dominate.\\
+Cryptoassets & Open cryptocurrency data are screened for anomalies \citep{vicic2022}. & Exchange and asset selection affect the baseline.\\
+Accounting & Digit conformity is associated with incentives or audit quality \citep{silva2021,lelobo2022}. & Association is not proof of fabrication.\\
+Epidemiology & COVID-19 digit studies are reviewed in \citep{vlasan2024}. & Growth phase, batching, zeros, and aggregation can reverse conclusions.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three themes recur. Resolution matters: precipitation behaviour changes between monthly and daily scales \citep{gollop2026}. The measurement pipeline matters: thresholds, database conventions, compression, and reporting rules can create the observed digits. Finally, discrepancy is best treated as a feature or screening statistic embedded in a broader model, not a verdict.
+
+\subsection{Election forensics as a warning}
+Precinct vote counts have upper bounds fixed by precinct size and are shaped by turnout and support shares. They need not obey the first-digit law under an honest election. Simulations and known cases studied by Deckert, Myagkov, and Ordeshook show that simple procedures can misclassify both fair and fraudulent elections \citep{deckert2011}. A valid analysis needs a plausible null model of the election, not merely ideal Benford frequencies. Claims after the 2020 United States election illustrate the cost of ignoring this restriction \citep{mebane2023}. Conformity cannot establish honesty; discrepancy cannot establish fraud.
+
+\section{Robustness protocol and scope}
+Our audit is deliberately limited to a small set of open observations.  The
+appropriate extension is not another list of conforming data sets, but a study
+of the \emph{stability} of digit behaviour under transformations that reveal or
+disrupt its mechanism.
+
+\subsection{Data domains and eligibility}
+A future extension can use openly documented domains such as:
+\begin{enumerate}
+ \item World Bank population, land area, and current-price GDP across economies and years \citep{worldbankapi};
+ \item epidemiological series from Our World in Data, compared as daily increments, rolling sums, and cumulative totals \citep{owidapi};
+ \item USGS earthquake records, including positive depths, derived energies, and inter-event durations \citep{usgsapi};
+ \item one adversarial domain, such as the archived cryptocurrency data of \citet{vicic2022}, SEC filings, or retail transactions.
+\end{enumerate}
+The unit of analysis should be declared before digit inspection. Identifiers,
+structural zeros, impossible values, and imposed codes must be excluded by
+substantive rules, not by whichever choice improves conformity. These domains
+are an agenda for later work, not additional results of the present audit.
+
+\subsection{Robustness experiments}
+For every variable, report $U_i=\fract{\log_{10}|X_i|}$ as well as first-digit frequencies. Repeat the analysis under:
+\begin{enumerate}
+ \item multiplication by unit-conversion constants;
+ \item aggregation and disaggregation across geography or time;
+ \item rounding to one, two, and three significant figures;
+ \item left truncation and detection thresholds;
+ \item alternative windows and temporal resolutions;
+ \item controlled contamination, duplication, and heaping.
+\end{enumerate}
+Exact Benford distributions are scale invariant, but finite samples fluctuate. Aggregation, rounding, and censoring change the generating process and need not preserve the law. The resulting robustness profile is more informative than a pass/fail label.
+
+\subsection{Statistical analysis}
+Let $\hat p_d$ be the observed proportion and $p_d$ the Benford probability. Report $(\hat p_d,p_d)$, simultaneous intervals, a log-mantissa empirical distribution plot, and an effect size such as
+\[
+ \mathrm{MAD}=\frac19\sum_{d=1}^{9}|\hat p_d-p_d|,
+ \qquad \mathrm{TV}=\frac12\sum_{d=1}^{9}|\hat p_d-p_d|.
+\]
+Pearson's statistic
+\[
+ \chi^2=N\sum_{d=1}^{9}\frac{(\hat p_d-p_d)^2}{p_d}
+\]
+has the usual calibration only under an appropriate multinomial model. Time series, spatial observations, repeated country-years, and network measurements are dependent; uncertainty should use block bootstrap, cluster resampling, permutation under a substantive null, or direct simulation.
+
+Large samples make tiny discrepancies significant; small samples have low power. Thus $p$-values require effect sizes and diagnostics \citep{lesperance2016,goodman2016}; small samples need specialised calibration \citep{morrow2022}. If many variables, regions, windows, and digit positions are screened, declare the family and adjust it, for example with Holm control or false-discovery-rate control. Ordinary continuous Kolmogorov--Smirnov critical values must not be applied directly to the discrete nine-category distribution.
+
+\section{What conformity can and cannot establish}
+Benford's law is a marginal statement about significands, not a universal law or integrity certificate.
+\begin{enumerate}
+ \item A genuine process may be non-Benford because of bounds, additive dynamics, rounding, censoring, dependence, or a narrow range.
+ \item Manipulated data may remain Benford because the manipulation preserves leading digits or imitates the law.
+ \item Pooling may create conformity through mixture effects while hiding subgroup discrepancies.
+ \item Choosing variables or windows after seeing results invalidates nominal significance levels.
+ \item A useful anomaly claim requires an alternative explanation and independent evidence: provenance, audit trails, physical constraints, or labels.
+\end{enumerate}
+Digit analysis is therefore a low-cost diagnostic, a signature of multiplicative structure, or one component of a validated detector \citep{miller2015,pritchard2023}.
+
+\section{Conclusion}
+The apparent ubiquity of Benford's law is better understood as several mathematical stories converging on the same compact group. Exponential growth becomes an irrational rotation. Factorial growth produces a non-autonomous equidistributed sum. Multiplicative stochastic growth produces wrapped distributions whose Fourier modes decay. Scale invariance selects Haar measure; random mixtures can approximate it. Morrison's game makes the Haar structure operational as a minimax strategy.
+
+These explanations are complementary, not interchangeable. The empirical question is not merely whether digits match nine probabilities, but whether a defensible mechanism makes log-significands approximately uniform and whether that conclusion survives changes in scale, resolution, aggregation, rounding, and sampling. Our small cross-domain study illustrates this distinction: country-level population and area are comparatively close to the Benford frequencies, whereas the selected earthquake variables are not. Enlarging this reproducible design would connect ergodic theory to applied analysis without overclaiming forensic certainty. It turns Benford's law from a parlour trick into a window onto multiplicative structure and the geometry of data on the logarithmic circle.
+
+\section*{Data and code availability}
+The repository contains the exact script in \texttt{code/empirical\_benford.py},
+raw snapshots in \texttt{data/raw/}, cleaned tables and exclusion manifests in
+\texttt{data/processed/}, and generated tables, figures, and SHA-256 hashes in
+\texttt{results/}.  Running
+\begin{verbatim}
+python code/empirical_benford.py
+\end{verbatim}
+uses the saved snapshots and does not require network access.  The optional
+\texttt{--refresh} flag retrieves new snapshots and must not be used to claim
+the frozen numerical results in this article.  The manifest records the
+generation time, Python version, random seed, file sizes, and SHA-256 digests.
+
+\section*{Author contributions}
+Both authors contributed to the conceptual design, mathematical discussion,
+data interpretation, and revision of the manuscript.  The computational
+pipeline was reviewed by both authors.
+
+\section*{Conflict of interest}
+The authors declare no conflict of interest.
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

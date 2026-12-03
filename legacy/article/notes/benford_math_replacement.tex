@@ -1,0 +1,93 @@
+% Replacement mathematical passages for benford_arxiv.pdf.
+% Insert into the source manuscript after adapting citation keys.
+
+\subsection{The logarithmic circle}
+For $x>0$ write
+\[
+  x=10^k S(x),\qquad k\in\mathbb Z,
+  \qquad 1\leq S(x)<10.
+\]
+Then $\{\log_{10}x\}=\log_{10}S(x)$, where braces denote fractional
+part.  The event that the first significant digit of $x$ is $d$ is exactly
+\[
+  \{\log_{10}x\}\in I_d:=[\log_{10}d,\log_{10}(d+1)).
+\]
+Consequently,
+\[
+ |I_d|=\log_{10}(d+1)-\log_{10}d
+      =\log_{10}\!\left(1+\frac1d\right).
+\]
+
+The complete significant-digit distribution is Benford in base 10 if and
+only if $\{\log_{10}x_n\}$ is uniformly distributed modulo one.  Uniformity
+is sufficient, but not necessary, for the first-digit marginal alone: the
+nine first-digit frequencies do not determine the distribution of later
+digits.
+
+\subsection{Powers and irrational rotations}
+Let $a>0$ and put $\alpha=\log_{10}a$.  Then
+\[
+  \{\log_{10}(a^n)\}=\{n\alpha\}.
+\]
+If $\alpha$ is irrational, the orbit $\{n\alpha\}$ is uniformly
+distributed modulo one by Weyl's theorem (equivalently, the irrational
+rotation is uniquely ergodic).  Thus $(a^n)$ is Benford.  If $\alpha$ is
+rational, the orbit is periodic and the conclusion generally fails; for
+example, $10^n$ always begins with $1$.
+
+\subsection{Factorials}
+For $x_n=n!$,
+\[
+  \log_{10}(n!)=\sum_{k=1}^n\log_{10}k.
+\]
+This is a non-autonomous sequence rather than an orbit of one fixed
+rotation.  Stirling's formula gives
+\[
+  \log_{10}(n!)=n\log_{10}n-\frac{n}{\ln 10}
+  +\frac12\log_{10}(2\pi n)+o(1).
+\]
+Any claim of equidistribution for the fractional parts must be supported by
+the corresponding theorem and citation; numerical agreement alone is not a
+proof.
+
+\subsection{Geometric Brownian motion}
+Let
+\[
+ X_t=X_0\exp\!\left((\mu-\tfrac12\sigma^2)t+\sigma W_t\right),
+ \qquad X_0>0.
+\]
+Then $Y_t=\log_{10}X_t$ is normal with variance
+\[
+ v_t=\frac{\sigma^2t}{(\ln 10)^2}.
+\]
+The law of $Y_t$ modulo one is a wrapped normal.  For every nonzero integer
+$k$, its Fourier coefficient has modulus
+\[
+ \exp(-2\pi^2k^2v_t),
+\]
+which tends to zero as $t\to\infty$.  Hence $Y_t\bmod 1$ converges to Haar
+measure on the circle and the leading-digit distribution converges to
+Benford's law.  The normal law does not become uniform on the whole real
+line; uniformity occurs only after reduction modulo one.
+
+\subsection{Products of random factors}
+For positive independent factors, write
+\[
+ X_n=\prod_{j=1}^n Z_j,
+ \qquad \log_{10}X_n=\sum_{j=1}^n\log_{10}Z_j.
+\]
+Under the non-lattice and moment assumptions of the selected modulo-one
+limit theorem, convolution on the circle damps the nonconstant Fourier
+modes.  The assumptions must be stated explicitly; the conclusion is not
+valid for arbitrary positive factors.
+
+\subsection{Morrison's multiplication game}
+The game is due to Kent E. Morrison.  In logarithmic coordinates
+$u=\log_{10}x$, multiplication followed by rescaling into $[1,10)$ becomes
+addition modulo one.  The invariant measure pulls back to
+\[
+ f(x)=\frac{1}{x\ln 10},\qquad 1\leq x<10.
+\]
+For a measurable winning set $W$, the value of the continuous game is its
+Benford measure; in particular, the set of first digits $1,2,3$ has value
+$\log_{10}4\approx0.60206$.

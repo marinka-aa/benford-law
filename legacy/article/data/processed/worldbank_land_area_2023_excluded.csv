@@ -1,0 +1,8 @@
+country,iso3,reason
+High income,,aggregate_or_missing
+Low income,,aggregate_or_missing
+Lower middle income,,aggregate_or_missing
+Not classified,,aggregate_or_missing
+Upper middle income,,aggregate_or_missing
+Channel Islands,CHI,aggregate_or_missing
+Kosovo,XKX,aggregate_or_missing

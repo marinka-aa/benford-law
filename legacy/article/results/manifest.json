@@ -1,0 +1,148 @@
+{
+  "generated_utc": "2026-11-08T00:40:39.366100+00:00",
+  "seed": 20261106,
+  "python": "3.14.6",
+  "refresh": false,
+  "files": [
+    {
+      "path": "data/raw/archive/usgs_earthquakes_2023_capped_legacy.json",
+      "sha256": "b075efcc7c887120034ecc6e5d0efcca0fc7ae6c8f99d4900659956debbeccc7",
+      "bytes": 14261277
+    },
+    {
+      "path": "data/raw/owid_population.csv",
+      "sha256": "6e72d4ffe8f0e940df60c90b13c8ad6eda85043b995b244e8b3e20b1e833b541",
+      "bytes": 1594182
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-01.json",
+      "sha256": "fa29625a2830de72501e4f4107387b8dc2f397ba3575def44747ba9fd90182a7",
+      "bytes": 1650850
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-02.json",
+      "sha256": "19e91a2d820227996fb83317bdc46afd89391fd7c6b73a34d48d3cf90b9790ea",
+      "bytes": 1643861
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-03.json",
+      "sha256": "0b06e929915cdddebf1daa7a593586013b12f42020124c0789a4cc06afd31025",
+      "bytes": 1619310
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-04.json",
+      "sha256": "23f8f7592351875870be2bae177919a27623e565c43f735a3fcda85360458ce1",
+      "bytes": 1497229
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-05.json",
+      "sha256": "9775a06b3cdebe8b3e8c03a6a17dbda36dca0e00e59220d90e98272524e3e59d",
+      "bytes": 1701477
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-06.json",
+      "sha256": "f0dd16e238830e247bff5677f337a0d4b32fb05c3372a666b1bb6455b64acada",
+      "bytes": 1527969
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-07.json",
+      "sha256": "a9bd79186ae67fb4b565ec7d15386a3537cc74d28b3618141d25b65b88e7b6ba",
+      "bytes": 1512324
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-08.json",
+      "sha256": "a029037c2799b205b1d6da731764e2417963c16f09be40616ee788cb471a3f8c",
+      "bytes": 1482790
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-09.json",
+      "sha256": "7b5c3dd288c4d46c05c8081e7cc32cacaf74fc80c5b10ed7ea84bdcb11d26747",
+      "bytes": 1429538
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-10.json",
+      "sha256": "b5fce84044ad1172156dcbad69cf0144ccdab2263b1558c23709cd5f5999ea5d",
+      "bytes": 1644259
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-11.json",
+      "sha256": "470bb5e508b56d5322c46f84708e6150dabf0bbbea2a07ce650953c8d63cd390",
+      "bytes": 1608293
+    },
+    {
+      "path": "data/raw/usgs_2023_pages/2023-12.json",
+      "sha256": "2852475db2f277d63c3a726d5f7d66f76565db70e39442d42cefba2fedda1e93",
+      "bytes": 2156571
+    },
+    {
+      "path": "data/raw/worldbank_gdp_current_usd_2023_raw.json",
+      "sha256": "19948d50644568961b13ed1e9a1f856e12613796ecad14cb6629534c37cbcbbf",
+      "bytes": 56362
+    },
+    {
+      "path": "data/raw/worldbank_land_area_2023_raw.json",
+      "sha256": "1089468fbee8109a5e58767996ee373c530c2fba3e599695215811ff7eebc74a",
+      "bytes": 54328
+    },
+    {
+      "path": "data/raw/worldbank_population_2023_raw.json",
+      "sha256": "27398dc2f2947c58ab01bcc7e81941911d14b4b104da2c233b8d46b3e4a4f74e",
+      "bytes": 53609
+    },
+    {
+      "path": "data/processed/owid_population_2023.csv",
+      "sha256": "fc5f661acc3d95ffaf999410d8253e010fe1f481416e23ff7c0932615fd342e9",
+      "bytes": 6978
+    },
+    {
+      "path": "data/processed/usgs_earthquakes_2023.csv",
+      "sha256": "3ba1542828856cc4c7fee5d926d8d74d2c8cf4321bfbac32f9e3dde0cc838bfb",
+      "bytes": 993697
+    },
+    {
+      "path": "data/processed/worldbank_gdp_current_usd_2023.csv",
+      "sha256": "113efa0cad9e47d3fd89e7e25c6b87b7f9d5a1221dfebf2ce0d7e5c3cde262fe",
+      "bytes": 8786
+    },
+    {
+      "path": "data/processed/worldbank_gdp_current_usd_2023_excluded.csv",
+      "sha256": "035a98438b4ee22ca7b961a95e77cbd5dfe040f780138c92f118824b66e744d2",
+      "bytes": 765
+    },
+    {
+      "path": "data/processed/worldbank_land_area_2023.csv",
+      "sha256": "d9b1f85abab965f2ab702da0ecc8e75673f1e29b0b50dda0340df7e3d81fabaa",
+      "bytes": 7167
+    },
+    {
+      "path": "data/processed/worldbank_land_area_2023_excluded.csv",
+      "sha256": "ed93a660ffa91dc001cc1d584db26bd4ab42ae3878868db9ce1983fa7c6736e7",
+      "bytes": 289
+    },
+    {
+      "path": "data/processed/worldbank_population_2023.csv",
+      "sha256": "37959d97dc55098303feaeb87235d9216fe700fcb6c0a943e22499678f4d5931",
+      "bytes": 7152
+    },
+    {
+      "path": "data/processed/worldbank_population_2023_excluded.csv",
+      "sha256": "361e41b5f70451ee0486bbe7eb43c1067b03c76755a26f6f785082b767ee9a6e",
+      "bytes": 214
+    },
+    {
+      "path": "results/benford_probabilities.csv",
+      "sha256": "8597ef677dc91a3a81c9df6e31be5a27291791a180913fb6c7e951799d87dc90",
+      "bytes": 221
+    },
+    {
+      "path": "results/empirical_summary.csv",
+      "sha256": "871ed8473a8b62f7c0fceb3bdfa67cf2c8ac3bc206bc84b0c1acd3ee56e7b589",
+      "bytes": 2225
+    },
+    {
+      "path": "results/first_digit_comparison.png",
+      "sha256": "fa3f9f4a3f30764daeb78f398b2bf83e69fc366bd4697c757ba64779bff98c8a",
+      "bytes": 286372
+    }
+  ]
+}

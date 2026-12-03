@@ -1,0 +1,19 @@
+country,iso3,reason
+High income,,aggregate_or_missing
+Low income,,aggregate_or_missing
+Lower middle income,,aggregate_or_missing
+Not classified,,aggregate_or_missing
+Upper middle income,,aggregate_or_missing
+American Samoa,ASM,aggregate_or_missing
+British Virgin Islands,VGB,aggregate_or_missing
+Cuba,CUB,aggregate_or_missing
+Eritrea,ERI,aggregate_or_missing
+Gibraltar,GIB,aggregate_or_missing
+Guam,GUM,aggregate_or_missing
+"Korea, Dem. People's Rep.",PRK,aggregate_or_missing
+Northern Mariana Islands,MNP,aggregate_or_missing
+South Sudan,SSD,aggregate_or_missing
+St. Martin (French part),MAF,aggregate_or_missing
+Syrian Arab Republic,SYR,aggregate_or_missing
+Virgin Islands (U.S.),VIR,aggregate_or_missing
+"Yemen, Rep.",YEM,aggregate_or_missing
